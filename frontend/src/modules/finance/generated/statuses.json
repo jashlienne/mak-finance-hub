@@ -1,0 +1,273 @@
+{
+  "approval": {
+    "states": {
+      "PENDING": {
+        "label": "Waiting approval",
+        "tone": "warn"
+      },
+      "APPROVED": {
+        "label": "Approved",
+        "tone": "good"
+      },
+      "REJECTED": {
+        "label": "Rejected",
+        "tone": "bad"
+      },
+      "RETURNED": {
+        "label": "Returned for changes",
+        "tone": "neutral"
+      }
+    },
+    "transitions": {
+      "PENDING": [
+        "APPROVED",
+        "REJECTED",
+        "RETURNED"
+      ],
+      "RETURNED": [
+        "PENDING"
+      ]
+    }
+  },
+  "expense": {
+    "states": {
+      "WAITING_APPROVAL": {
+        "label": "Waiting approval",
+        "tone": "warn"
+      },
+      "APPROVED": {
+        "label": "Approved",
+        "tone": "good"
+      },
+      "VOIDED": {
+        "label": "Voided",
+        "tone": "neutral"
+      }
+    },
+    "transitions": {
+      "WAITING_APPROVAL": [
+        "APPROVED",
+        "VOIDED"
+      ],
+      "APPROVED": [
+        "VOIDED"
+      ]
+    }
+  },
+  "order.status": {
+    "states": {
+      "ACTIVE": {
+        "label": "Active",
+        "tone": "good"
+      },
+      "PARTIALLY_REFUNDED": {
+        "label": "Partly refunded",
+        "tone": "warn"
+      },
+      "REFUNDED": {
+        "label": "Refunded",
+        "tone": "neutral"
+      },
+      "CANCELLED": {
+        "label": "Cancelled",
+        "tone": "neutral"
+      }
+    },
+    "transitions": {
+      "ACTIVE": [
+        "PARTIALLY_REFUNDED",
+        "REFUNDED",
+        "CANCELLED"
+      ],
+      "PARTIALLY_REFUNDED": [
+        "REFUNDED"
+      ]
+    }
+  },
+  "order.tng": {
+    "states": {
+      "PENDING_SETTLEMENT": {
+        "label": "Pending settlement",
+        "tone": "warn"
+      },
+      "MATCHED": {
+        "label": "Matched",
+        "tone": "good"
+      },
+      "AMOUNT_MISMATCH": {
+        "label": "Amount mismatch",
+        "tone": "bad"
+      }
+    },
+    "transitions": {
+      "PENDING_SETTLEMENT": [
+        "MATCHED",
+        "AMOUNT_MISMATCH"
+      ],
+      "AMOUNT_MISMATCH": [
+        "MATCHED"
+      ]
+    }
+  },
+  "order.delivery_recon": {
+    "states": {
+      "UNRECONCILED": {
+        "label": "Unreconciled",
+        "tone": "neutral"
+      },
+      "MATCHED_PROFITABLE": {
+        "label": "Profitable",
+        "tone": "good"
+      },
+      "MATCHED_SUBSIDIZED": {
+        "label": "Subsidised",
+        "tone": "warn"
+      },
+      "SURCHARGE_ALERT": {
+        "label": "Surcharge alert",
+        "tone": "bad"
+      }
+    },
+    "transitions": {
+      "UNRECONCILED": [
+        "MATCHED_PROFITABLE",
+        "MATCHED_SUBSIDIZED",
+        "SURCHARGE_ALERT"
+      ]
+    }
+  },
+  "order.payout": {
+    "states": {
+      "UNPAID": {
+        "label": "Unpaid",
+        "tone": "neutral"
+      },
+      "BATCHED": {
+        "label": "In a payout batch",
+        "tone": "warn"
+      },
+      "PAID": {
+        "label": "Paid",
+        "tone": "good"
+      }
+    },
+    "transitions": {
+      "UNPAID": [
+        "BATCHED"
+      ],
+      "BATCHED": [
+        "UNPAID",
+        "PAID"
+      ]
+    }
+  },
+  "payout.batch": {
+    "states": {
+      "DRAFT": {
+        "label": "Draft",
+        "tone": "neutral"
+      },
+      "SUBMITTED": {
+        "label": "Waiting approval",
+        "tone": "warn"
+      },
+      "APPROVED": {
+        "label": "Approved",
+        "tone": "good"
+      },
+      "REJECTED": {
+        "label": "Rejected",
+        "tone": "bad"
+      },
+      "EXPORTED": {
+        "label": "Sent to bank",
+        "tone": "warn"
+      },
+      "CONFIRMED": {
+        "label": "Paid and confirmed",
+        "tone": "good"
+      }
+    },
+    "transitions": {
+      "DRAFT": [
+        "SUBMITTED"
+      ],
+      "SUBMITTED": [
+        "APPROVED",
+        "REJECTED",
+        "DRAFT"
+      ],
+      "APPROVED": [
+        "EXPORTED"
+      ],
+      "EXPORTED": [
+        "CONFIRMED"
+      ]
+    }
+  },
+  "recon.entry": {
+    "states": {
+      "MATCHED": {
+        "label": "Matched",
+        "tone": "good"
+      },
+      "MATCHED_PROFITABLE": {
+        "label": "Profitable",
+        "tone": "good"
+      },
+      "MATCHED_SUBSIDIZED": {
+        "label": "Subsidised",
+        "tone": "warn"
+      },
+      "AMOUNT_MISMATCH": {
+        "label": "Amount mismatch",
+        "tone": "bad"
+      },
+      "SURCHARGE_ALERT": {
+        "label": "Surcharge alert",
+        "tone": "bad"
+      },
+      "UNMATCHED_IN_DB": {
+        "label": "Not in our orders",
+        "tone": "bad"
+      }
+    },
+    "transitions": {}
+  },
+  "refund": {
+    "states": {
+      "DRAFT": {
+        "label": "Draft",
+        "tone": "neutral"
+      },
+      "WAITING_APPROVAL": {
+        "label": "Waiting approval",
+        "tone": "warn"
+      },
+      "APPROVED": {
+        "label": "Approved",
+        "tone": "good"
+      },
+      "REJECTED": {
+        "label": "Rejected",
+        "tone": "bad"
+      },
+      "PAID_OUT": {
+        "label": "Money returned",
+        "tone": "good"
+      }
+    },
+    "transitions": {
+      "DRAFT": [
+        "WAITING_APPROVAL"
+      ],
+      "WAITING_APPROVAL": [
+        "APPROVED",
+        "REJECTED"
+      ],
+      "APPROVED": [
+        "PAID_OUT"
+      ]
+    }
+  }
+}

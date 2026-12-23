@@ -1,0 +1,4 @@
+-- Run after migrate. Journal, audit and order snapshots become insert-only at the database level,
+-- so even a bug (or a stolen app password) cannot rewrite history.
+-- TODO(server): confirm table names after makemigrations, then:
+-- REVOKE UPDATE, DELETE, TRUNCATE ON ledger_journalentry, ledger_journalline, audit_auditlog, orders_ordersnapshot, wallet_wallettransaction FROM mak_app;

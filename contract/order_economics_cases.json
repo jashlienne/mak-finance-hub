@@ -1,0 +1,6 @@
+[
+  {"name": "plain order", "food": "30.00", "platform_fee": "2.00", "delivery_fee": "8.00", "commission_rate": "0.10", "mdr_rate": "0.012",
+   "expect": {"total": "40.00", "commission": "3.00", "partner_share": "27.00", "mdr": "0.48"}},
+  {"name": "no delivery fee", "food": "50.00", "platform_fee": "1.50", "delivery_fee": "0.00", "commission_rate": "0.15", "mdr_rate": "0.012",
+   "expect": {"total": "51.50", "commission": "7.50", "partner_share": "42.50", "mdr": "0.62"}}
+]
